@@ -1,0 +1,25 @@
+# 听书项目 - Git 忽略规则
+# 不需要上传到 GitHub 的文件
+
+# Python 虚拟环境
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 自签名证书（首次运行自动生成）
+.certs/
+
+# 下载目录（APK 打包产物）
+downloads/
+
+# 临时文件
+*.tmp
+.*.swp
+.DS_Store
+Thumbs.db
+
+# 编辑器
+.vscode/
+.idea/

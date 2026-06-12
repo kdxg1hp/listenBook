@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#121212">
+  <title>安装听书</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+      background: #121212;
+      color: #fff;
+      min-height: 100vh;
+      padding: 24px 20px;
+      padding-top: max(24px, env(safe-area-inset-top));
+      padding-bottom: max(24px, env(safe-area-inset-bottom));
+      line-height: 1.6;
+    }
+    h1 {
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #e94560, #ff6b81);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      text-align: center;
+      color: #b0b0b0;
+      font-size: 14px;
+      margin-bottom: 32px;
+    }
+    .platform-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .platform-tab {
+      flex: 1;
+      padding: 12px;
+      text-align: center;
+      background: #1e1e2f;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #b0b0b0;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .platform-tab.active {
+      border-color: #e94560;
+      color: #fff;
+      background: rgba(233, 69, 96, 0.15);
+    }
+    .step-group {
+      display: none;
+    }
+    .step-group.active {
+      display: block;
+    }
+    .step {
+      background: #1e1e2f;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e94560;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .step h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+    .step p {
+      font-size: 14px;
+      color: #b0b0b0;
+      margin-bottom: 8px;
+    }
+    .step ul {
+      padding-left: 20px;
+      font-size: 14px;
+      color: #b0b0b0;
+    }
+    .step ul li { margin-bottom: 6px; }
+    .step .highlight {
+      color: #ff6b81;
+      font-weight: 600;
+    }
+    .icon-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #2a2a3e;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 8px 0;
+    }
+    .icon-box .icon { font-size: 28px; }
+    .icon-box .label { font-size: 13px; color: #b0b0b0; }
+    .icon-box .label strong { color: #fff; display: block; font-size: 14px; margin-bottom: 2px; }
+    .tip {
+      background: rgba(233, 69, 96, 0.1);
+      border-left: 3px solid #e94560;
+      border-radius: 0 10px 10px 0;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #b0b0b0;
+      margin-top: 12px;
+    }
+    .tip strong { color: #fff; }
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 24px;
+      color: #b0b0b0;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 12px;
+    }
+    .back-link:hover { color: #fff; }
+
+    .check-card {
+      background: linear-gradient(135deg, #1a1a2e, #1e1e2f);
+      border: 1px solid #2a2a3e;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .check-card .status {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .check-card .status.ok { background: rgba(76, 175, 80, 0.2); color: #4caf50; }
+    .check-card .status.missing { background: rgba(233, 69, 96, 0.2); color: #e94560; }
+  </style>
+</head>
+<body>
+
+  <h1>📚 安装听书</h1>
+  <p class="subtitle">选择你的手机系统，按步骤操作</p>
+
+  <!-- 平台切换 -->
+  <div class="platform-tabs">
+    <div class="platform-tab active" onclick="switchPlatform('android')">🤖 Android</div>
+    <div class="platform-tab" onclick="switchPlatform('ios')">🍎 iPhone</div>
+  </div>
+
+  <!-- ===== Android ===== -->
+  <div id="group-android" class="step-group active">
+
+    <div class="check-card">
+      <div class="status ok">✅ 已就绪</div>
+      <h3>应用状态检查</h3>
+      <p style="font-size:13px;color:#b0b0b0;margin-top:8px;">
+        <span id="pwaStatus">✓ PWA 支持</span><br>
+        <span id="swStatus">✓ 离线缓存已启用</span><br>
+        <span id="apiStatus">✓ TTS 语音合成可用</span>
+      </p>
+    </div>
+
+    <div class="step">
+      <div class="step-number">1</div>
+      <h3>连接服务器</h3>
+      <p>在电脑上双击 <strong>start-server.cmd</strong>，会显示一个地址和二维码</p>
+      <div class="icon-box">
+        <div class="icon">📱</div>
+        <div class="label">
+          <strong>扫描二维码</strong>
+          用手机浏览器（Chrome）扫描电脑上显示的二维码
+        </div>
+      </div>
+      <div class="tip">
+        💡 手机和电脑必须在 <strong>同一 WiFi 网络</strong> 下
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">2</div>
+      <h3>打开网页</h3>
+      <p>用 <strong>Chrome 浏览器</strong> 打开显示的地址</p>
+      <p>你会看到「听书」的主界面——📚 书架页面</p>
+    </div>
+
+    <div class="step">
+      <div class="step-number">3</div>
+      <h3>⚠️ 安全警告处理（仅首次）</h3>
+      <p>因为是自签名证书，手机会提示<strong>「您的连接不是私密连接」</strong></p>
+      <div class="icon-box">
+        <div class="icon">🔒</div>
+        <div class="label">
+          <strong>解决方法</strong>
+          点击页面下方的「高级」→「继续前往」
+        </div>
+      </div>
+      <div class="tip">
+        💡 这是正常现象，自签名证书只是让你的手机和电脑之间加密通信
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">4</div>
+      <h3>安装到桌面</h3>
+      <p>点击 Chrome 菜单 ⋮ → <strong>「添加到主屏幕」</strong></p>
+      <div class="icon-box">
+        <div class="icon">🏠</div>
+        <div class="label">
+          <strong>添加后</strong>
+          手机桌面会出现「听书」图标，像普通 App 一样打开
+        </div>
+      </div>
+      <div class="tip">
+        💡 如果看到页面底部的 <strong>安装引导条</strong>，直接点「安装」更快
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">5</div>
+      <h3>享受离线听书 🎉</h3>
+
+    <div class="step">
+      <div class="step-number">5</div>
+      <h3>享受离线听书 🎉</h3>
+      <p>安装后即使 <strong>断开网络</strong>，也能正常使用：</p>
+      <ul>
+        <li>📤 已导入的书籍都在</li>
+        <li>▶ 继续播放上次的进度</li>
+        <li>📖 所有功能离线可用</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== iOS ===== -->
+  <div id="group-ios" class="step-group">
+    <div class="step">
+      <div class="step-number">1</div>
+      <h3>连接服务器</h3>
+      <p>在电脑上双击 <strong>start-server.cmd</strong>，会显示一个地址</p>
+      <div class="icon-box">
+        <div class="icon">📱</div>
+        <div class="label">
+          <strong>输入地址</strong>
+          在 iPhone Safari 中输入电脑显示的地址
+        </div>
+      </div>
+      <div class="tip">
+        💡 iPhone 和电脑必须在 <strong>同一 WiFi</strong> 下
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">2</div>
+      <h3>用 Safari 打开</h3>
+      <p>必须使用 <strong>Safari 浏览器</strong>，Chrome 在 iOS 上不支持添加主屏幕</p>
+      <div class="icon-box">
+        <div class="icon">🌐</div>
+        <div class="label">
+          <strong>Safari</strong>
+          系统自带的浏览器，图标是蓝色指南针
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">3</div>
+      <h3>⚠️ 安全警告处理（仅首次）</h3>
+      <p>自签名证书会提示「此连接非私密」</p>
+      <ul>
+        <li>点击页面下方的 <strong>「显示详细信息」</strong></li>
+        <li>点击 <strong>「访问此网站」</strong></li>
+      </ul>
+      <div class="tip">
+        💡 正常现象，仅首次访问时需要
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">4</div>
+      <h3>通过分享按钮安装</h3>
+      <p>点击 Safari 底部中间的 <strong>📤 分享按钮</strong></p>
+      <ul>
+        <li>向下滑动找到 <strong>「添加到主屏幕」</strong></li>
+        <li>点击 <strong>「添加」</strong>（右上角）</li>
+        <li>桌面出现「听书」图标</li>
+      </ul>
+      <div class="tip">
+        ⚠️ iOS 上语音朗读在锁屏后可能暂停，这是系统限制
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">5</div>
+      <h3>开始听书 🎧</h3>
+      <p>从桌面图标打开，导入 TXT 文件即可</p>
+      <div class="tip">
+        💡 建议先将 TXT 文件传到手机（微信/QQ/网盘），在应用中选择文件导入
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 备用方案 ===== -->
+  <div class="check-card" style="margin-top:24px;">
+    <h3>🔧 疑难解答：装不上怎么办？</h3>
+    <div style="font-size:13px;color:#b0b0b0;margin-top:8px;">
+      <p><strong style="color:#fff;">❓ 菜单里没有「添加到主屏幕」</strong><br>
+      请确认：① 用 <strong>Chrome 浏览器</strong>打开（不是微信/QQ）② 访问的是 <strong>HTTPS</strong> 地址 ③ 先接受了安全警告</p>
+      <br>
+      <p><strong style="color:#fff;">❓ 点了添加但桌面没出现</strong><br>
+      部分手机（小米/OPPO/华为）需要给 Chrome 开启权限：
+      · <strong>小米</strong>：设置 → 应用 → 管理应用 → Chrome → 开启「创建桌面快捷方式」
+      · <strong>华为</strong>：设置 → 应用 → 权限管理 → Chrome → 开启「创建桌面快捷方式」
+      · <strong>OPPO</strong>：设置 → 应用 → 应用管理 → Chrome → 开启「桌面快捷方式」
+      · <strong>三星</strong>：一般不需要额外设置</p>
+      <br>
+      <p><strong style="color:#fff;">❓ 点了安装没反应</strong><br>
+      尝试：退出 Chrome 重新打开 → 清除 Chrome 缓存（设置 → 隐私 → 清除缓存）→ 重新访问</p>
+      <br>
+      <p><strong style="color:#fff;">❓ 还是不行</strong><br>
+      改用 <strong>PWABuilder</strong> 打包成 APK 安装包，传到手机直接安装，不受浏览器限制。</p>
+      <p style="margin-top:8px;">
+      <a href="apk-guide.html" style="display:inline-block;background:#e94560;color:#fff;padding:8px 20px;border-radius:8px;text-decoration:none;font-weight:600;">📦 查看 APK 打包教程 →</a>
+    </div>
+  </div>
+
+  <a href="index.html" class="back-link">← 返回听书</a>
+
+  <script>
+    function switchPlatform(p) {
+      document.querySelectorAll('.platform-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.step-group').forEach(g => g.classList.remove('active'));
+      document.querySelector(`.platform-tab[onclick*="${p}"]`).classList.add('active');
+      document.getElementById(`group-${p}`).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>

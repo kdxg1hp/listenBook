@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#121212">
+  <title>打包 APK - 听书</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+      background: #121212;
+      color: #fff;
+      min-height: 100vh;
+      padding: 24px 20px;
+      padding-top: max(24px, env(safe-area-inset-top));
+      padding-bottom: max(24px, env(safe-area-inset-bottom));
+      line-height: 1.6;
+    }
+    h1 {
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #e94560, #ff6b81);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      text-align: center;
+      color: #b0b0b0;
+      font-size: 14px;
+      margin-bottom: 32px;
+    }
+    .phase {
+      background: #1e1e2f;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .phase-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .phase-title .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #e94560;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .phase p {
+      font-size: 14px;
+      color: #b0b0b0;
+      margin-bottom: 10px;
+    }
+    .step {
+      background: #2a2a3e;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .step:last-child { margin-bottom: 0; }
+    .step .label {
+      font-size: 13px;
+      color: #e94560;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .step .desc {
+      font-size: 14px;
+      color: #ddd;
+    }
+    .step .code {
+      background: #121212;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      font-size: 13px;
+      color: #4fc3f7;
+      margin-top: 8px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .tip {
+      background: rgba(233, 69, 96, 0.1);
+      border-left: 3px solid #e94560;
+      border-radius: 0 10px 10px 0;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #b0b0b0;
+      margin-top: 12px;
+    }
+    .tip strong { color: #fff; }
+    .screenshot {
+      background: #2a2a3e;
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 8px;
+      text-align: center;
+      font-size: 13px;
+      color: #666;
+    }
+    .screenshot .mock {
+      display: inline-block;
+      background: #1e1e2f;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 20px 30px;
+      font-size: 14px;
+      color: #888;
+    }
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 24px;
+      color: #b0b0b0;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 12px;
+    }
+    .back-link:hover { color: #fff; }
+    hr { border: none; border-top: 1px solid #2a2a3e; margin: 20px 0; }
+    .summary-card {
+      background: linear-gradient(135deg, rgba(233,69,96,0.1), rgba(0,0,0,0));
+      border: 1px solid #e94560;
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    .summary-card h3 {
+      color: #e94560;
+      margin-bottom: 8px;
+    }
+    .summary-card ul {
+      padding-left: 20px;
+      font-size: 14px;
+      color: #b0b0b0;
+    }
+    .summary-card ul li { margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+
+  <h1>📦 打包成 APK</h1>
+  <p class="subtitle">将「听书」变成真正的 Android 安装包，永久离线使用</p>
+
+  <!-- 第一阶段 -->
+  <div class="phase">
+    <div class="phase-title">
+      <span class="badge">1</span>
+      部署到 GitHub Pages（免费 HTTPS）
+    </div>
+    <p>首先把应用代码上传到 GitHub，获得一个永久的 HTTPS 网址。</p>
+
+    <div class="step">
+      <div class="label">📝 如果没有 GitHub 账号</div>
+      <div class="desc">
+        前往 <strong>github.com</strong> 注册一个账号（免费）<br>
+        只需要用户名、邮箱、密码，2 分钟搞定
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="label">📂 第1步：创建仓库</div>
+      <div class="desc">
+        登录后点右上角 <strong>+</strong> → <strong>New repository</strong>
+      </div>
+      <div class="screenshot">
+        <div class="mock">
+          Repository name: <strong>listen-book</strong><br>
+          ✅ Public<br>
+          ✅ Initialize with README<br>
+          → 点击 <strong>Create repository</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="label">📤 第2步：上传文件</div>
+      <div class="desc">
+        在新页面点 <strong>Add file</strong> → <strong>Upload files</strong><br>
+        把整个 <code>listen-book</code> 文件夹的所有文件拖进去
+      </div>
+      <div class="code">
+        listen-book/&lt;拖入以下文件&gt;<br>
+        ├── index.html<br>
+        ├── manifest.json<br>
+        ├── sw.js<br>
+        ├── server.py（可选）<br>
+        ├── start-server.cmd（可选）<br>
+        ├── css/style.css<br>
+        ├── js/app.js, parser.js, player.js ...<br>
+        ├── icons/icon-192.png, icon-512.png ...<br>
+        └── install.html（可选）
+      </div>
+      <div class="tip">
+        💡 不需要上传 <code>.venv/</code> <code>__pycache__/</code> <code>.certs/</code> 等文件
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="label">⚡ 第3步：开启 GitHub Pages</div>
+      <div class="desc">
+        进入仓库 <strong>Settings</strong> → 左侧 <strong>Pages</strong>
+      </div>
+      <div class="screenshot">
+        <div class="mock">
+          Source: <strong>Deploy from a branch</strong><br>
+          Branch: <strong>main</strong> / (root)<br>
+          → 点 <strong>Save</strong>
+        </div>
+      </div>
+      <div class="desc" style="margin-top:10px;">
+        等 1-2 分钟，刷新页面，顶部会出现：
+      </div>
+      <div class="code">
+        ✅ Your site is live at<br>
+        https://你的用户名.github.io/listen-book/
+      </div>
+      <div class="tip">
+        💡 记下这个地址，下一步要用
+      </div>
+    </div>
+  </div>
+
+  <!-- 第二阶段 -->
+  <div class="phase">
+    <div class="phase-title">
+      <span class="badge">2</span>
+      用 PWABuilder 生成 APK
+    </div>
+    <p>打开 PWABuilder 网站，输入刚才的地址，一键生成 APK。</p>
+
+    <div class="step">
+      <div class="label">🌐 打开 PWABuilder</div>
+      <div class="desc">
+        手机或电脑浏览器访问 <strong>pwabuilder.com</strong>
+      </div>
+      <div class="code">
+        https://pwabuilder.com
+      </div>
+      <div class="screenshot">
+        <div class="mock">
+          🔵 PWABuilder<br>
+          「Enter your PWA URL」<br>
+          ⬇️ 输入你的 GitHub Pages 地址<br>
+          → 点 <strong>Start</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="label">📋 输入你的网址</div>
+      <div class="desc">
+        输入刚才获得的 GitHub Pages 地址
+      </div>
+      <div class="code">
+        https://你的用户名.github.io/listen-book/
+      </div>
+      <div class="desc" style="margin-top:8px;">
+        点击 <strong>Start</strong>，PWABuilder 会自动检查你的 PWA 质量
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="label">📦 打包 Android 安装包</div>
+      <div class="desc">
+        检查通过后：
+      </div>
+      <div class="screenshot">
+        <div class="mock">
+          ① 点右上角 <strong>「Package for Stores」</strong><br>
+          ② 选择 <strong>「Android」</strong> 标签<br>
+          ③ 点 <strong>「Generate Package」</strong><br>
+          ④ 填写 Package ID（例如 com.listenbook.app）<br>
+          ⑤ 点 <strong>「Download Package」</strong>
+        </div>
+      </div>
+      <div class="tip">
+        💡 Package ID 填 <strong>com.listenbook.app</strong> 即可<br>
+        其他选项保持默认
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="label">📱 获取 APK 文件</div>
+      <div class="desc">
+        下载得到一个 .zip 压缩包，解压后里面有：
+      </div>
+      <div class="code">
+        听书-unsigned.apk  ← 这个就是安装包！<br>
+        Readme.html<br>
+        signing.keystore
+      </div>
+    </div>
+  </div>
+
+  <!-- 第三阶段 -->
+  <div class="phase">
+    <div class="phase-title">
+      <span class="badge">3</span>
+      在手机上安装
+    </div>
+
+    <div class="step">
+      <div class="label">📤 传到手机</div>
+      <div class="desc">
+        将 <strong>听书-unsigned.apk</strong> 传到手机，方式任选：
+      </div>
+      <ul style="padding-left:20px;font-size:14px;color:#b0b0b0;margin-top:8px;">
+        <li>微信/QQ 发送文件给自己</li>
+        <li>数据线连接电脑复制过去</li>
+        <li>通过网盘（百度云等）下载</li>
+        <li>AirDrop / 蓝牙传输</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <div class="label">🔧 允许安装未知来源应用</div>
+      <div class="desc">
+        首次安装非应用商店的应用，需要开启一个开关：
+      </div>
+      <ul style="padding-left:20px;font-size:14px;color:#b0b0b0;margin-top:8px;">
+        <li>点击 APK 文件安装</li>
+        <li>系统会提示「禁止安装未知来源应用」</li>
+        <li>点击<strong>「设置」</strong> → 开启<strong>「允许来自此来源」</strong></li>
+        <li>返回继续安装</li>
+      </ul>
+      <div class="tip">
+        💡 不同手机路径略有不同：小米/华为在「安全设置」中<br>
+        一般只需要首次开启一次，之后安装其他 APK 不再提示
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="label">✅ 完成！</div>
+      <div class="desc">
+        安装成功后，桌面出现「听书」图标<br>
+        以后 <strong>完全不需要电脑</strong>，直接点开就能用
+      </div>
+    </div>
+  </div>
+
+  <!-- 总结 -->
+  <div class="summary-card">
+    <h3>🎉 一次性部署，永久使用</h3>
+    <ul>
+      <li>GitHub Pages 永久免费（200GB/月流量，个人用绰绰有余）</li>
+      <li>APK 安装一次后，再也不用开电脑</li>
+      <li>所有功能离线可用（导入书籍、朗读、进度记忆）</li>
+      <li>如果以后修改了代码，重新打包只需重新上传到 GitHub（自动更新）</li>
+    </ul>
+  </div>
+
+  <div style="margin-top:20px;">
+    <div class="tip">
+      ⏱ 整个过程约 10-15 分钟，大部分时间是等待 GitHub Pages 部署和 PWABuilder 打包
+    </div>
+  </div>
+
+  <a href="install.html" class="back-link">← 返回安装引导</a>
+  <a href="index.html" class="back-link">← 返回听书</a>
+
+</body>
+</html>
